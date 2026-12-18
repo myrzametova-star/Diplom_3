@@ -1,0 +1,11 @@
+import allure
+from locators.login_page_locators import LoginPageLocators
+from pages.base_page import BasePage
+
+class LoginPage(BasePage):
+
+    @allure.step("Авторизоваться пользователем")
+    def login(self, email, password):
+        self.input_text(LoginPageLocators.EMAIL_INPUT, email)
+        self.input_text(LoginPageLocators.PASSWORD_INPUT, password)
+        self.click_element(LoginPageLocators.LOGIN_BUTTON)
