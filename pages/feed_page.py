@@ -2,6 +2,7 @@ import allure
 from locators.feed_page_locators import FeedPageLocators
 from pages.base_page import BasePage
 
+
 class FeedPage(BasePage):
 
     @allure.step("Проверить отображение заголовка «Лента заказов»")
@@ -19,5 +20,6 @@ class FeedPage(BasePage):
     @allure.step("Получить список заказов в разделе «В работе»")
     def get_in_progress_orders(self):
         self.find_visible_element(FeedPageLocators.IN_PROGRESS_ORDERS)
-        elements = self.driver.find_elements(*FeedPageLocators.IN_PROGRESS_ORDERS)
+        elements = self.find_elements(FeedPageLocators.IN_PROGRESS_ORDERS)
         return [el.text.lstrip("0") for el in elements]
+
